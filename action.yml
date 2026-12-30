@@ -30,7 +30,7 @@ runs:
   steps:
     - name: Setup .NET
       if: ${{ inputs.solution-path != '' }}
-      uses: actions/setup-dotnet@v5
+      uses: actions/setup-dotnet@v6.1.0
       with:
         dotnet-version: ${{ inputs.dotnet-version }}
     - name: Run .NET tests
@@ -45,7 +45,7 @@ runs:
           --results-directory "test-results/dotnet"
     - name: Setup Node
       if: ${{ !cancelled() && inputs.npm-working-dir != '' }}
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@v7.1.0
       with:
         node-version: ${{ inputs.node-version }}
     - name: Install npm dependencies
@@ -90,14 +90,14 @@ runs:
         popd
     - name: Upload .NET test results
       if: ${{ always() && inputs.solution-path != '' }}
-      uses: actions/upload-artifact@v5
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: dotnet-test-results
         path: test-results
         if-no-files-found: ignore
     - name: Upload npm test results
       if: ${{ always() && inputs.npm-working-dir != '' }}
-      uses: actions/upload-artifact@v5
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: npm-test-results
         path: ${{ inputs.npm-working-dir }}/test-results

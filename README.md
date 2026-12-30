@@ -16,14 +16,14 @@ jobs:
     steps:
       - name: Build
         id: build
-        uses: jcdcdev/jcdcdev.Umbraco.GitHub.Build@v18
+        uses: jcdcdev/jcdcdev.Umbraco.GitHub.Build@v19
         with:
           project-name: jcdcdev.Umbraco.ExtendedDropdownEditor
           project-path: src/jcdcdev.Umbraco.ExtendedDropdownEditor/jcdcdev.Umbraco.ExtendedDropdownEditor.csproj
           npm-working-dir: src/jcdcdev.Umbraco.ExtendedDropdownEditor.Client
           npm-enabled: true
       - name: Test
-        uses: jcdcdev/jcdcdev.Umbraco.GitHub.Test@v18
+        uses: jcdcdev/jcdcdev.Umbraco.GitHub.Test@v19
         with:
           solution-path: src/jcdcdev.Umbraco.ExtendedDropdownEditor.sln
           npm-working-dir: src/jcdcdev.Umbraco.ExtendedDropdownEditor.Client
