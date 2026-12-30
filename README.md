@@ -37,7 +37,7 @@ For a package with only one test command, set `npm-run-command` to that script. 
 | Input             | Description                                                                 | Required | Default   | Example                                                 |
 | ----------------- | --------------------------------------------------------------------------- | -------- | --------- | ------------------------------------------------------- |
 | `solution-path`   | Path to the .NET solution or test project. Leave empty to skip .NET tests.  | No       |           | `src/MyUmbracoProject.sln`                              |
-| `dotnet-version`  | The .NET SDK version to use.                                                 | No       | `10.0.x`  | `10.0.x`                                                |
+| `dotnet-version`  | The .NET SDK version to use.                                                 | No       | `11.0.x`  | `11.0.x`                                                |
 | `node-version`    | The Node version to use.                                                     | No       | `22.x`    | `22.x`                                                  |
 | `npm-working-dir` | Working directory for npm commands. Leave empty to skip npm tests.          | No       |           | `src/MyUmbracoProject.Client`                           |
 | `npm-run-command` | Script to run with `npm run`.                                                | No       | `test`    | `test:ci`                                               |
