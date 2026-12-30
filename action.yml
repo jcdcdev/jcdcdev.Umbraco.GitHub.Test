@@ -41,15 +41,15 @@ runs:
       run: |
         dotnet test "$SOLUTION_PATH" \
           --configuration Release \
-          --logger "trx;LogFileName=dotnet-tests.trx" \
+          --logger trx \
           --results-directory "test-results/dotnet"
     - name: Setup Node
-      if: ${{ inputs.npm-working-dir != '' }}
+      if: ${{ !cancelled() && inputs.npm-working-dir != '' }}
       uses: actions/setup-node@v6
       with:
         node-version: ${{ inputs.node-version }}
     - name: Install npm dependencies
-      if: ${{ inputs.npm-working-dir != '' }}
+      if: ${{ !cancelled() && inputs.npm-working-dir != '' }}
       shell: bash
       env:
         NPM_WORKING_DIR: ${{ inputs.npm-working-dir }}
@@ -60,20 +60,16 @@ runs:
         fi
         popd
     - name: Install Playwright browsers
-      if: ${{ inputs.npm-working-dir != '' }}
+      if: ${{ !cancelled() && inputs.npm-working-dir != '' && inputs.npm-run-command != '' }}
       shell: bash
       env:
         NPM_WORKING_DIR: ${{ inputs.npm-working-dir }}
       run: |
         pushd "$NPM_WORKING_DIR"
         HAS_PLAYWRIGHT=false
-        for config in playwright.config.ts playwright.config.js playwright.config.mjs playwright.config.cjs; do
-          if [ -f "$config" ]; then
-            HAS_PLAYWRIGHT=true
-            break
-          fi
-        done
-        if [ "$HAS_PLAYWRIGHT" = "false" ] && [ -f package.json ]; then
+        if compgen -G "playwright.config.*" > /dev/null; then
+          HAS_PLAYWRIGHT=true
+        elif [ -f package.json ]; then
           if node -e "const p = require('./package.json'); process.exit((p.devDependencies?.['@playwright/test'] || p.dependencies?.['@playwright/test']) ? 0 : 1);"; then
             HAS_PLAYWRIGHT=true
           fi
@@ -83,7 +79,7 @@ runs:
         fi
         popd
     - name: Run npm tests
-      if: ${{ inputs.npm-working-dir != '' && inputs.npm-run-command != '' }}
+      if: ${{ !cancelled() && inputs.npm-working-dir != '' && inputs.npm-run-command != '' }}
       shell: bash
       env:
         NPM_WORKING_DIR: ${{ inputs.npm-working-dir }}
